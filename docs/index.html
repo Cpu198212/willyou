@@ -37,7 +37,10 @@
   .ticket-in { background:var(--pearl); border-radius:1.4rem; padding:1.6rem 1.4rem; }
   .row { display:flex; justify-content:space-between; gap:1rem; font-size:.9rem; padding:.35rem 0; }
   .muted { opacity:.7; }
-  .hidden { display:none; }
+  .clock { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:1rem; width:100%; max-width:20rem; }
+  .clock div { background:var(--ice); border-radius:1rem; padding:.7rem 0; text-align:center; }
+  .clock strong { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:1.8rem; font-weight:500; line-height:1; }
+  .clock span { display:block; margin-top:.25rem; font-size:.65rem; letter-spacing:.16em; color:var(--sapphire); }
 </style>
 </head>
 <body>
@@ -61,6 +64,7 @@
       <p style="font-size:1.25rem;margin:.6rem 0 0">💙 ✨ 🤍 🎬 💫</p>
       <h1 class="display">will you come with me for a date?</h1>
       <p class="lead">avengers: doomsday. december 16. you and me.</p>
+      <div class="clock" id="clock-ask" aria-label="countdown"></div>
     </div>
     <button class="no" id="no" type="button">no</button>
     <div class="dock">
@@ -95,11 +99,28 @@
       </div>
       <p style="text-align:center;font-size:1.5rem">💙 ✨ 😴 🌙 🤍 💎 🎬 ☁️ 🧸 💫</p>
       <p class="display" style="text-align:center;font-size:1.8rem">until the lights go down</p>
+      <div class="clock" id="clock-ticket" style="margin:1rem auto 0"></div>
       <p style="text-align:center;font-size:.9rem">i'll be there early. you just have to show up.</p>
     </div>
   </section>
 </main>
 <script>
+const SHOW = new Date(2026, 11, 16, 19, 0, 0).getTime();
+function paintClock(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const diff = Math.max(0, SHOW - Date.now());
+  const parts = [
+    [Math.floor(diff / 86400000), "days"],
+    [Math.floor((diff % 86400000) / 3600000), "hrs"],
+    [Math.floor((diff % 3600000) / 60000), "min"],
+    [Math.floor((diff % 60000) / 1000), "sec"],
+  ];
+  el.innerHTML = parts.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
+}
+function tick() { paintClock("clock-ask"); paintClock("clock-ticket"); }
+tick();
+setInterval(tick, 1000);
 const taunts = ["nice try 😌","that button is shy 💙","claire. be serious ✨","it ran. as it should 💨","wrong one, pretty 🤍","you can't catch a no 💫","the yes is right there 🎬","absolutely not 💙","still no 🌙","give it up, it's a yes ✨"];
 const no = document.getElementById("no");
 const zone = document.getElementById("ask");
