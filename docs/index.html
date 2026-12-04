@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Claire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --pearl:#f6f8fc; --ice:#e6eef8; --mist:#c5d4ea; --sapphire:#1b4fbf; --navy:#0e2744; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--ice); color:var(--navy); font-family:Outfit,system-ui,sans-serif; }
+  button { cursor:pointer; font-family:inherit; }
+  .shell { max-width:28rem; margin:0 auto; min-height:100dvh; background:var(--pearl); display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .display { font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; }
+  .zone { position:relative; flex:1; min-height:0; }
+  .center { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1.5rem 1.5rem 6rem; pointer-events:none; }
+  .heart { width:5rem; height:5rem; border-radius:999px; background:var(--ice); color:var(--sapphire); display:grid; place-items:center; font-size:2rem; box-shadow:0 0 0 4px var(--pearl); }
+  .kicker { letter-spacing:.2em; font-size:.75rem; font-weight:500; color:var(--sapphire); margin-top:1.25rem; }
+  h1 { font-size:3rem; line-height:1.05; margin:.6rem 0 0; max-width:16rem; font-weight:500; }
+  .lead { margin-top:1rem; max-width:16rem; font-weight:300; line-height:1.5; }
+  .dock { padding:.5rem 1.25rem 1.25rem; }
+  .taunt { min-height:1.5rem; text-align:center; color:var(--sapphire); font-size:.875rem; margin-bottom:.75rem; }
+  .yes { width:100%; height:3.5rem; border:0; border-radius:999px; background:var(--sapphire); color:var(--pearl); font-size:1.125rem; }
+  .no { position:absolute; z-index:5; bottom:1rem; left:50%; transform:translateX(-50%); height:3rem; min-width:6rem; border-radius:999px; border:1px solid var(--mist); background:var(--pearl); color:var(--navy); font-size:1rem; }
+  .warn { text-align:center; font-size:.75rem; margin:.75rem 0 0; letter-spacing:.02em; }
+  .story { padding:2.5rem 1.4rem 3rem; overflow:auto; }
+  .story h2 { font-size:2.4rem; line-height:1.1; margin:.4rem 0 0; font-weight:500; }
+  .story p { font-weight:300; font-size:1.15rem; line-height:1.55; }
+  .card { margin-top:1.5rem; border:1px solid var(--mist); border-radius:1.5rem; padding:1.4rem; }
+  .label { letter-spacing:.18em; font-size:.7rem; color:var(--sapphire); font-weight:500; }
+  .seal { margin-top:1.25rem; width:100%; height:3.5rem; border:0; border-radius:999px; background:var(--sapphire); color:var(--pearl); font-size:1.05rem; }
+  .ticket { margin-top:1.5rem; background:var(--ice); border-radius:1.5rem; padding:1rem; }
+  .ticket-in { background:var(--pearl); border-radius:1.4rem; padding:1.6rem 1.4rem; }
+  .row { display:flex; justify-content:space-between; gap:1rem; font-size:.9rem; padding:.35rem 0; }
+  .muted { opacity:.7; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="shell" id="app">
+  <section id="ask" class="zone">
+    <div class="center">
+      <div class="heart">💙</div>
+      <p class="kicker">FOR CLAIRE</p>
+      <p style="font-size:1.25rem;margin:.6rem 0 0">💙 ✨ 🤍 🎬 💫</p>
+      <h1 class="display">will you come with me for a date?</h1>
+      <p class="lead">avengers: doomsday. december 16. you and me.</p>
+    </div>
+    <button class="no" id="no" type="button">no</button>
+    <div class="dock">
+      <p class="taunt" id="taunt">one of these means december 16</p>
+      <button class="yes" id="yes" type="button">yes</button>
+      <p class="warn">fair warning, claire — no has trust issues</p>
+    </div>
+  </section>
+  <section id="story" class="story hidden">
+    <p class="display" style="font-size:2rem;margin:0">okay. hi.</p>
+    <div class="card">
+      <p class="label">WHAT I MEAN</p>
+      <h2 class="display">claire, i want this to be us.</h2>
+      <p>not a one-night thing. the late mornings, the couch, the days with no plan at all. and the first one is simple: avengers: doomsday, with me.</p>
+      <p>wednesday, december 16. evening. stay for the credits, or fall asleep on my shoulder when it gets long. either way, it's still our date. 🎬 😴</p>
+      <button class="seal" id="seal" type="button">yes, i'll be yours</button>
+    </div>
+    <div id="ticket" class="ticket hidden">
+      <div class="ticket-in">
+        <div class="row"><span class="label">ADMIT ONE</span><span>💙 🎬</span></div>
+        <h2 class="display" style="font-size:3rem;margin:.8rem 0 0">movie night</h2>
+        <p class="display" style="color:var(--sapphire);font-size:1.5rem;margin:.2rem 0 1rem">december 16</p>
+        <div class="row"><span class="muted">who</span><strong>claire + me</strong></div>
+        <div class="row"><span class="muted">seat</span><strong>side by side</strong></div>
+        <div class="row"><span class="muted">film</span><strong>avengers: doomsday</strong></div>
+        <div class="row"><span class="muted">showing</span><strong>evening</strong></div>
+        <div class="row"><span class="muted">title</span><strong style="color:var(--sapphire)">girlfriend</strong></div>
+        <p style="text-align:center;font-size:.9rem">wear the blue ones if you feel like it. pajamas are also a valid choice. 😴</p>
+      </div>
+      <p class="display" style="text-align:center;font-size:1.8rem">until the lights go down</p>
+      <p style="text-align:center;font-size:.9rem">i'll be there early. you just have to show up.</p>
+    </div>
+  </section>
+</main>
+<script>
+const taunts = ["nice try","that button is shy","claire. be serious","it ran. as it should","wrong one, pretty","you can't catch a no","the yes is right there","absolutely not","still no","give it up, it's a yes"];
+const no = document.getElementById("no");
+const zone = document.getElementById("ask");
+let tries = 0;
+function flee(e) {
+  const z = zone.getBoundingClientRect();
+  const bw = no.offsetWidth, bh = no.offsetHeight;
+  let x = 8 + Math.random() * Math.max(8, z.width - bw - 16);
+  let y = 8 + Math.random() * Math.max(8, z.height - bh - 16);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+  no.style.bottom = "auto";
+  no.style.transform = "none";
+  tries++;
+  document.getElementById("taunt").textContent = taunts[tries % taunts.length] + (tries > 2 ? "  ·  yes is the one that stays" : "");
+  if (e) e.preventDefault();
+}
+no.addEventListener("pointerdown", flee);
+no.addEventListener("click", flee);
+document.getElementById("yes").onclick = () => {
+  document.getElementById("ask").classList.add("hidden");
+  document.getElementById("story").classList.remove("hidden");
+};
+document.getElementById("seal").onclick = (ev) => {
+  ev.target.textContent = "you're my girlfriend 💙";
+  ev.target.disabled = true;
+  document.getElementById("ticket").classList.remove("hidden");
+  document.getElementById("ticket").scrollIntoView({ behavior: "smooth" });
+};
+</script>
+</body>
+</html>
